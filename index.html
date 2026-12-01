@@ -47,7 +47,7 @@ function inviteUrl(code,id){let u=new URL(location.href);u.search='';u.searchPar
 async function disconnectRoom(){if(roomChannel){await sb.removeChannel(roomChannel);roomChannel=null}roomCode=null;roomHost=false;roomPlayers=[]}
 function roomStatus(){let n=document.getElementById('partyStatus');if(n)n.textContent=roomPlayers.length+' player(s) connected · '+(roomPlayers.length>=2?'Ready to play!':'Waiting for a friend…')}
 async function sendRoomEvent(event,payload){if(roomChannel)await roomChannel.send({type:'broadcast',event,payload})}
-async function connectRoom(code,host,id){await disconnectRoom();roomCode=code;roomHost=host;const ch=sb.channel('sun-room:'+code,{config:{broadcast:{ack:true},presence:{key:playerId}}});roomChannel=ch;
+async function connectRoom(code,host,id){await disconnectRoom();roomCode=code;roomHost=host;const ch=sb.channel('sun-room:'+code,{config:{private:false,broadcast:{ack:true},presence:{key:playerId}}});roomChannel=ch;
 ch.on('presence',{event:'sync'},()=>{roomPlayers=Object.values(ch.presenceState()).flat();roomStatus()});
 ch.on('broadcast',{event:'start-game'},({payload})=>{if(payload?.game&&activeGame!==payload.game){activeGame=payload.game;openGame(payload.game,'friend')}});
 ch.on('broadcast',{event:'ttt-move'},({payload})=>{if(payload&&payload.player!==(roomHost?'X':'O')&&window.applyRemoteMove)window.applyRemoteMove(payload.index,payload.player)});
