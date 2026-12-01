@@ -35,11 +35,12 @@ body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;letter-spacing:.
 <section class="hero"><h1>Play more.<br><span>Smile more.</span></h1><p>A little arcade break with quick games, brain teasers and friendly challenges. Pick a game and jump right in.</p><div class="stats"><div class="stat">🎮 <b>21 mini games</b></div><div class="stat">📱 Mobile friendly</div><div class="stat">✨ Always free</div></div></section>
 <div class="toolbar"><h2>Choose your game</h2><input id="search" class="search" placeholder="Search games…" aria-label="Search games"></div>
 <nav class="filters" id="filters"><button class="filter active" data-cat="All">All games</button><button class="filter" data-cat="Arcade">Arcade</button><button class="filter" data-cat="Puzzle">Puzzle</button><button class="filter" data-cat="Brain">Brain</button><button class="filter" data-cat="Classic">Classic</button></nav>
-<section class="grid" id="grid"></section><footer class="foot">Made for fun · SUN GAMES ☀</footer>
+<section class="grid" id="grid"></section><footer class="foot">Made for fun · SUN GAMES ☀<div style="margin-top:12px"><button class="secondary" id="creditsBtn" type="button">Credits</button></div></footer>
 </main>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="gameTitle"><div class="box"><div class="boxhead"><h2 id="gameTitle">Game</h2><button class="close" id="close">✕ Close</button></div><div class="stage" id="stage"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('creditsBtn');if(b)b.addEventListener('click',()=>{document.getElementById('gameTitle').textContent='Credits';modal.classList.add('show');stage.innerHTML='<div style="font-size:38px">☀️</div><div class="big">Created by Noizzy</div><div class="modeNote">Sun Games creator</div><a href="https://www.instagram.com/noizzy_fx2/" target="_blank" rel="noopener noreferrer" style="color:var(--sun);font-weight:800;text-decoration:none">@noizzy_fx2 · Instagram ↗</a>'})});
 const SUPABASE_URL='https://dumrborhhodcggkgtxbh.supabase.co',SUPABASE_KEY='sb_publishable_Zx7euyIvHmEuOpsUgunK0Q_INSif3nK';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let roomChannel=null,roomCode=null,roomHost=false,roomPlayers=[],activeGame=null;
