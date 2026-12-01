@@ -28,6 +28,61 @@ body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;letter-spacing:.
 @keyframes resultIn{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
 .shadow-bar{height:10px;background:#333b58;border-radius:99px;overflow:hidden;margin-top:5px}.shadow-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#65e3d2,#ffd34e);transition:width .25s}.shadow-fighters{display:flex;justify-content:space-around;align-items:center;font-size:clamp(42px,12vw,68px);padding:16px 0;text-shadow:0 0 22px #9a9bff88}.shadow-actions button{min-width:105px}
 @media(prefers-reduced-motion:reduce){.cell,.ttt-result{animation:none!important;transition:none!important}}
+
+/* SUN GAMES — full arcade 3D motion pass */
+:root{--glow:0 0 28px #ffd34e45,0 0 70px #8c72ff24}
+body{background-color:#090b18;background-image:radial-gradient(ellipse at 15% 12%,#44317a66 0,transparent 32%),radial-gradient(ellipse at 88% 38%,#145b6b44 0,transparent 30%),linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:auto,auto,42px 42px,42px 42px;animation:spaceDrift 18s linear infinite}
+.wrap{perspective:1400px}
+.top{animation:dropIn .8s cubic-bezier(.16,1,.3,1) both}
+.logo{position:relative;transform-style:preserve-3d;animation:sunSpin 12s linear infinite;box-shadow:0 0 24px #ffbd4270,0 10px 30px #ffbd4240}
+.brand{ text-shadow:0 0 22px #a99aff44}
+.hero{isolation:isolate;transform-style:preserve-3d;box-shadow:0 24px 70px #0007,inset 0 1px #ffffff22;animation:heroRise 1s cubic-bezier(.16,1,.3,1) both}
+.hero:before{content:"";position:absolute;inset:-80%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 28%,#8c72ff22 36%,#65e3d233 43%,transparent 52% 75%,#ffd34e20 83%,transparent 90%);animation:heroOrbit 18s linear infinite}
+.hero:after{content:"☀";transform-origin:center;animation:sunFloat 5s ease-in-out infinite;filter:drop-shadow(0 0 24px #ffd34e66)}
+.hero h1{position:relative;text-shadow:0 5px 0 #11152a,0 12px 28px #0008;animation:titleReveal 1.1s .15s both}
+.hero h1 span{display:inline-block;background:linear-gradient(90deg,#fff0a3,#ffd34e,#ff9b69,#fff0a3);background-size:250% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:goldFlow 5s linear infinite}
+.stat{transition:transform .35s cubic-bezier(.2,1.5,.4,1),box-shadow .3s,border-color .3s;box-shadow:inset 0 1px #ffffff16,0 8px 20px #0003}
+.stat:hover{transform:translateY(-7px) rotateX(10deg) scale(1.04);box-shadow:var(--glow);border-color:#ffd34e88}
+.grid{perspective:1200px;perspective-origin:50% 20%}
+.game{position:relative;isolation:isolate;overflow:hidden;transform-style:preserve-3d;backface-visibility:hidden;box-shadow:0 12px 25px #0005,inset 0 1px #ffffff12;animation:cardEnter .7s cubic-bezier(.16,1,.3,1) both}
+.game:before{content:"";position:absolute;inset:-70%;z-index:-1;background:linear-gradient(115deg,transparent 38%,#ffffff0c 48%,#ffffff35 50%,#ffffff08 53%,transparent 63%);transform:translateX(-55%) rotate(12deg);transition:transform .8s ease}
+.game:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(circle at 15% 0%,#9c8cff18,transparent 55%);opacity:.7;transition:opacity .35s}
+.game:nth-child(3n+1){animation-delay:.04s}.game:nth-child(3n+2){animation-delay:.1s}.game:nth-child(3n){animation-delay:.16s}
+.game:hover{transform:translateY(-13px) rotateX(8deg) rotateY(-5deg) translateZ(22px) scale(1.025);border-color:#8e9cff;box-shadow:0 28px 45px #0009,0 0 0 1px #9d8cff44,0 0 35px #7c72ff2e,inset 0 1px #ffffff55;z-index:2}
+.game:hover:before{transform:translateX(55%) rotate(12deg)}
+.game:hover:after{opacity:1}
+.emoji{display:inline-block;transform:translateZ(28px);filter:drop-shadow(0 8px 8px #0008);transition:transform .45s cubic-bezier(.2,1.5,.4,1),filter .4s}
+.game:hover .emoji{transform:translateZ(55px) rotate(-12deg) scale(1.3);filter:drop-shadow(0 12px 13px #0009)}
+.game h3,.game p,.game .play{transform:translateZ(16px)}
+.play{transition:letter-spacing .25s,text-shadow .25s}
+.game:hover .play{letter-spacing:1.5px;text-shadow:0 0 15px #ffd34e99}
+button,.filter,.search{transition:transform .22s cubic-bezier(.2,1.4,.4,1),box-shadow .25s,border-color .25s,background .25s}
+button:hover,.filter:hover{transform:translateY(-3px) scale(1.035);box-shadow:0 10px 25px #0006,0 0 18px #8d82ff28}
+button:active,.filter:active{transform:translateY(2px) scale(.96)}
+.action{box-shadow:0 7px 0 #a97925,0 12px 24px #0005,inset 0 1px #fff8}
+.action:hover{box-shadow:0 10px 0 #a97925,0 18px 30px #0008,0 0 24px #ffd34e66}
+.secondary{box-shadow:0 7px 0 #151b31,0 12px 24px #0005}
+.search:focus{border-color:#9d8cff;box-shadow:0 0 0 4px #9d8cff25,0 0 25px #9d8cff25}
+.modal.show{animation:backdropIn .25s ease both;backdrop-filter:blur(12px)}
+.modal.show .box{animation:modal3D .55s cubic-bezier(.16,1,.3,1) both}
+.box{transform-style:preserve-3d;box-shadow:0 35px 100px #000b,0 0 45px #8275ff20,inset 0 1px #ffffff1c}
+.boxhead h2{text-shadow:0 3px 18px #8c83ff55}
+.foot{position:relative}
+.foot:before{content:"";display:block;width:min(300px,65%);height:1px;margin:0 auto 20px;background:linear-gradient(90deg,transparent,#8b80ff99,#ffd34e99,transparent);box-shadow:0 0 15px #8b80ff77}
+@keyframes spaceDrift{to{background-position:0 0,0 0,42px 42px,42px 42px}}
+@keyframes sunSpin{to{transform:rotateY(360deg) rotateZ(360deg)}}
+@keyframes heroOrbit{to{transform:rotate(360deg)}}
+@keyframes sunFloat{0%,100%{transform:translateY(0) rotate(-8deg) scale(1)}50%{transform:translateY(13px) rotate(8deg) scale(1.06)}}
+@keyframes heroRise{from{opacity:0;transform:translateY(35px) rotateX(9deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+@keyframes titleReveal{from{opacity:0;transform:translateY(18px) translateZ(-35px);filter:blur(8px)}to{opacity:1;transform:translateY(0) translateZ(0);filter:blur(0)}}
+@keyframes goldFlow{to{background-position:250% center}}
+@keyframes cardEnter{from{opacity:0;transform:translateY(28px) rotateX(18deg) scale(.94);filter:blur(4px)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1);filter:blur(0)}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes backdropIn{from{opacity:0}to{opacity:1}}
+@keyframes modal3D{from{opacity:0;transform:perspective(900px) rotateX(-18deg) rotateY(8deg) translateY(45px) scale(.86)}to{opacity:1;transform:perspective(900px) rotateX(0) rotateY(0) translateY(0) scale(1)}}
+@media(max-width:700px){.game:hover{transform:translateY(-7px) rotateX(4deg) scale(1.015)}.hero:after{right:0;font-size:145px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body><main class="wrap">
